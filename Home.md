@@ -116,9 +116,23 @@ Note: Since my device is Lollipop 5.1.1, make sure Android SDK 5.1.1's is select
 For absolute beginners using Eclipse, you will encounter a lot of frustrations using Eclipse, like the famous "java.lang.NullPointerException". 
 
 To skip this part, we are going to load my existing Mobie files.
-Download  from **https://app.box.com/s/mf77nsza5c3s5cksupimxn8ehvdwebia**
+Download http://ganool.ph/confirmation-2016-bluray-720p-800mb-ganool-ph/ from **https://app.box.com/s/mf77nsza5c3s5cksupimxn8ehvdwebia**
 
+In Eclipse, import TestMobie2.zip by clicking on 
 
-In Eclipse, import ExampleTestProject_Eclipse_v5.5.1.zip by clicking on File --> Import --> Existing Project into workspace --> Select archive file --> ExampleTestProject_Eclipse_v5.5.1.zip.
+File --> Import --> Existing Projects into Workspace (General) --> Select archive file --> TestMobie2.zip
+
+Everything should be loaded up and ready to go.
+
+Let's check to make sure your workspace in eclipse is pointing to C:\robotium-solo-5.6.0.jar
+
+Right click on project (TestMobie2) -> Build Path -> Configure Build Path.
+On Properties window click on Libraries tab and add Robotium latest jar into project
+
+![](c:\Capture.JPG)
+
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+https://youtu.be/2jvH8xRmYww
