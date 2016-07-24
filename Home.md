@@ -129,9 +129,9 @@ Let's check to make sure your workspace in eclipse is pointing to C:\robotium-so
 Right click on project (TestMobie2) -> Build Path -> Configure Build Path.
 On Properties window click on Libraries tab and add Robotium latest jar into project
 
-![](https://app.box.com/s/agzhyjh8hg389osanw5pqrw3cxf5utbe)
+   https://app.box.com/s/agzhyjh8hg389osanw5pqrw3cxf5utbe
 
-![](https://app.box.com/s/kg6pyuycqv6tm977fy8kojy7w3utbysm)
+   https://app.box.com/s/kg6pyuycqv6tm977fy8kojy7w3utbysm
 
 Let's try running the test.
 
@@ -139,7 +139,7 @@ Right click on the TestMobie2 Project -> Run As Android JUnit Test
 
 Below is a video of how to test looks like on your device.
 
-https://youtu.be/2jvH8xRmYww
+   https://youtu.be/2jvH8xRmYww
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
