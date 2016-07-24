@@ -147,78 +147,78 @@ Below are some quick guides that will help you setup your own test using your ow
 
 For Robotium Black Box Testing, you may only need a minimum of 2 files to get started
 
-**(1) TestApk.java** (Name of Test Class. It can be any name you want)
+(1) TestApk.java (Name of Test Class. It can be any name you want)
 
-`package com.testinnopath.mobilemd;`
+package com.testinnopath.mobilemd;
 
-``import com.robotium.solo.Solo;``
-``import android.test.ActivityInstrumentationTestCase2;``
+import com.robotium.solo.Solo;
+import android.test.ActivityInstrumentationTestCase2;
 
-``@SuppressWarnings({ "unchecked", "rawtypes" })``
+@SuppressWarnings({ "unchecked", "rawtypes" })
 
-``public class TestApk extends ActivityInstrumentationTestCase2 {``
+public class TestApk extends ActivityInstrumentationTestCase2 {
 
-	``private static final String LAUNCHER_ACTIVITY_FULL_CLASSNAME = "com.innopath.mobilemd.launcherui.LauncherMainActivity";``
-	``private static Class<?> launcherActivityClass;``
+	private static final String LAUNCHER_ACTIVITY_FULL_CLASSNAME = "com.innopath.mobilemd.launcherui.LauncherMainActivity";
+	private static Class<?> launcherActivityClass;
 
-	``static {``
-			``try {``
-					``launcherActivityClass = Class``
-									``.forName(LAUNCHER_ACTIVITY_FULL_CLASSNAME);``
-			``} catch (ClassNotFoundException e) {		``
-					``throw new RuntimeException(e);``
-			``}``
-	``}``
+	static {
+			try {
+					launcherActivityClass = Class
+									.forName(LAUNCHER_ACTIVITY_FULL_CLASSNAME);
+			} catch (ClassNotFoundException e) {		
+					throw new RuntimeException(e);
+			}
+	}
 
-	``public TestApk() throws ClassNotFoundException {``
-		``super(launcherActivityClass);``
-	``}``
+	public TestApk() throws ClassNotFoundException {
+		super(launcherActivityClass);
+	}
 
-	``private Solo solo;``
-	``@Override``
-	``protected void setUp() throws Exception {``
-		``solo = new Solo(getInstrumentation(), getActivity());``
-	``}``
+	private Solo solo;
+	@Override
+	protected void setUp() throws Exception {
+		solo = new Solo(getInstrumentation(), getActivity());
+	}
 
-	``public void testDisplayBlackBox() {``
+	public void testDisplayBlackBox() {
 
-		``solo.sleep(2000);``
-
-		``solo.scrollToSide(21);     // scroll left``
+ 		solo.sleep(2000);
 		
-		``solo.sleep(2000);``
+		solo.scrollToSide(21);     // scroll left
 		
-		``solo.scrollDown();        // scroll down``
+		solo.sleep(2000);
 		
-		``solo.sleep(2000);``
+		solo.scrollDown();         // scroll down
 		
-		``solo.scrollToSide(22);    // scroll right``
+ 		solo.sleep(2000);
 		
-		``solo.sleep(2000);``
+		solo.scrollToSide(22);     // scroll right
 		
-		``// Send a Mobiegram``
-		``solo.sendKey(82);                // MENU Option``
-		``solo.sleep(2000);``
-		``solo.clickOnMenuItem("Help");    // Click on Help in the Menu``
-		``solo.sleep(2000);``
-		``solo.clickOnMenuItem("Feedback - \"Ask Mobie\"");``
-		``solo.sleep(2000);``
-		``solo.enterText(0, "Hello World");``
-		``solo.sleep(3000);``
-		``solo.clickOnMenuItem("Send");``
-		``solo.sleep(3000);``
-		``assertTrue("Cannot Find Thank You Text", solo.searchText("Thank you for your feedback"));``
-		``solo.sleep(5000);``
-		``solo.clickOnText("OK");``
- 		``solo.sleep(5000);``
- 	``}``
+ 		solo.sleep(2000);
+		
+		// Send a Mobiegram
+		solo.sendKey(82);               // click on MENU
+		solo.sleep(2000);
+		solo.clickOnMenuItem("Help");   // Click on Help in the Menu
+		solo.sleep(2000);
+		solo.clickOnMenuItem("Feedback - \"Ask Mobie\"");
+		solo.sleep(2000);
+		solo.enterText(0, "Hello World");
+		solo.sleep(3000);
+		solo.clickOnMenuItem("Send");
+		solo.sleep(3000);
+		assertTrue("Cannot Find Thank You Text", solo.searchText("Thank you for your feedback"));
+		solo.sleep(5000);
+		solo.clickOnText("OK");
+ 		solo.sleep(5000);
+	}
 
-	 ``@Override``
+ 	@Override
 
-	``public void tearDown() throws Exception {``
-			``solo.finishOpenedActivities();``
-	``}``
-``}``
+	public void tearDown() throws Exception {
+			solo.finishOpenedActivities();
+	}
+}
 
 
 LAUNCHER_ACTIVITY_FULL_CLASSNAME = "com.innopath.mobilemd.launcherui.LauncherMainActivity"
@@ -228,28 +228,27 @@ LAUNCHER_ACTIVITY_FULL_CLASSNAME = "com.innopath.mobilemd.launcherui.LauncherMai
 The main content is located in testDisplayBlackBox(). You can see all the solo.??? actions you can do when you are on a particular screen in the App. Here is a link with all the things you can do - http://recorder.robotium.com/javadoc/com/robotium/solo/Solo.html
 
 
-**(2) AndroidManifest.xml from TestMobie2**
+(2) AndroidManifest.xml from TestMobie2
 
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.testinnopath.mobilemd"
+    android:versionCode="1"
+    android:versionName="1.0" >
 
-`<?xml version="1.0" encoding="utf-8"?>`
-`<manifest xmlns:android="http://schemas.android.com/apk/res/android"`
-    `package="com.testinnopath.mobilemd"`
-    `android:versionCode="1"`
-    `android:versionName="1.0" >`
+    <uses-sdk android:minSdkVersion="22" />
 
-    `<uses-sdk android:minSdkVersion="22" />`
+    <instrumentation
+        android:name="android.test.InstrumentationTestRunner"
+        android:targetPackage="com.innopath.mobilemd" android:label="Mobie360"/>
 
-    `<instrumentation`
-        `android:name="android.test.InstrumentationTestRunner"`
-        `android:targetPackage="com.innopath.mobilemd" android:label="Mobie360"/>`
+    <application
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name" >
+        <uses-library android:name="android.test.runner" />
+    </application>
 
-    `<application`
-        `android:icon="@drawable/ic_launcher"`
-        `android:label="@string/app_name" >`
-        `<uses-library android:name="android.test.runner" />`
-    `</application>`
-
-`</manifest>`
+</manifest>
 
 
 
@@ -265,4 +264,6 @@ package="com.testinnopath.mobilemd"
       The name must be different from targetPackage.
 
 
-I've written a simple PERL script (Retrieve_APK_PackageInfo4Robotium.pl) to extract the these information from the APK file. Put the PERL script in the same directory where the .APK files are located. When executed, the tool will list out all the .APK files found and ask the user which APK file should be processed.
+I've written a simple PERL script (Retrieve_APK_PackageInfo4Robotium.pl) to extract these information from the APK file. 
+Put the PERL script in the same directory where the .APK files are located. 
+When executed, the tool will list out all the .APK files found and ask the user which APK file should be processed.
