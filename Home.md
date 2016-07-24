@@ -129,10 +129,140 @@ Let's check to make sure your workspace in eclipse is pointing to C:\robotium-so
 Right click on project (TestMobie2) -> Build Path -> Configure Build Path.
 On Properties window click on Libraries tab and add Robotium latest jar into project
 
-![](c:\Capture.JPG)
+![](https://app.box.com/s/agzhyjh8hg389osanw5pqrw3cxf5utbe)
 
+![](https://app.box.com/s/kg6pyuycqv6tm977fy8kojy7w3utbysm)
+
+Let's try running the test.
+
+Right click on the TestMobie2 Project -> Run As Android JUnit Test
+
+Below is a video of how to test looks like on your device.
+
+https://youtu.be/2jvH8xRmYww
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Below are some quick guides that will help you setup your own test using your own parameters.
 
-https://youtu.be/2jvH8xRmYww
+For Robotium Black Box Testing, you may only need a minimum of 2 files to get started
+
+**(1) TestApk.java** (Name of Test Class. It can be any name you want)
+
+`package com.testinnopath.mobilemd;`
+
+``import com.robotium.solo.Solo;``
+``import android.test.ActivityInstrumentationTestCase2;``
+
+``@SuppressWarnings({ "unchecked", "rawtypes" })``
+
+``public class TestApk extends ActivityInstrumentationTestCase2 {``
+
+	``private static final String LAUNCHER_ACTIVITY_FULL_CLASSNAME = "com.innopath.mobilemd.launcherui.LauncherMainActivity";``
+	``private static Class<?> launcherActivityClass;``
+
+	``static {``
+			``try {``
+					``launcherActivityClass = Class``
+									``.forName(LAUNCHER_ACTIVITY_FULL_CLASSNAME);``
+			``} catch (ClassNotFoundException e) {		``
+					``throw new RuntimeException(e);``
+			``}``
+	``}``
+
+	``public TestApk() throws ClassNotFoundException {``
+		``super(launcherActivityClass);``
+	``}``
+
+	``private Solo solo;``
+	``@Override``
+	``protected void setUp() throws Exception {``
+		``solo = new Solo(getInstrumentation(), getActivity());``
+	``}``
+
+	``public void testDisplayBlackBox() {``
+
+		``solo.sleep(2000);``
+
+		``solo.scrollToSide(21);     // scroll left``
+		
+		``solo.sleep(2000);``
+		
+		``solo.scrollDown();        // scroll down``
+		
+		``solo.sleep(2000);``
+		
+		``solo.scrollToSide(22);    // scroll right``
+		
+		``solo.sleep(2000);``
+		
+		``// Send a Mobiegram``
+		``solo.sendKey(82);                // MENU Option``
+		``solo.sleep(2000);``
+		``solo.clickOnMenuItem("Help");    // Click on Help in the Menu``
+		``solo.sleep(2000);``
+		``solo.clickOnMenuItem("Feedback - \"Ask Mobie\"");``
+		``solo.sleep(2000);``
+		``solo.enterText(0, "Hello World");``
+		``solo.sleep(3000);``
+		``solo.clickOnMenuItem("Send");``
+		``solo.sleep(3000);``
+		``assertTrue("Cannot Find Thank You Text", solo.searchText("Thank you for your feedback"));``
+		``solo.sleep(5000);``
+		``solo.clickOnText("OK");``
+ 		``solo.sleep(5000);``
+ 	``}``
+
+	 ``@Override``
+
+	``public void tearDown() throws Exception {``
+			``solo.finishOpenedActivities();``
+	``}``
+``}``
+
+
+LAUNCHER_ACTIVITY_FULL_CLASSNAME = "com.innopath.mobilemd.launcherui.LauncherMainActivity"
+ 
+   <~ com.innopath.mobilemd.launcherui.LauncherMainActivity is obtained from md-776_PRD.apk
+
+The main content is located in testDisplayBlackBox(). You can see all the solo.??? actions you can do when you are on a particular screen in the App. Here is a link with all the things you can do - http://recorder.robotium.com/javadoc/com/robotium/solo/Solo.html
+
+
+**(2) AndroidManifest.xml from TestMobie2**
+
+
+`<?xml version="1.0" encoding="utf-8"?>`
+`<manifest xmlns:android="http://schemas.android.com/apk/res/android"`
+    `package="com.testinnopath.mobilemd"`
+    `android:versionCode="1"`
+    `android:versionName="1.0" >`
+
+    `<uses-sdk android:minSdkVersion="22" />`
+
+    `<instrumentation`
+        `android:name="android.test.InstrumentationTestRunner"`
+        `android:targetPackage="com.innopath.mobilemd" android:label="Mobie360"/>`
+
+    `<application`
+        `android:icon="@drawable/ic_launcher"`
+        `android:label="@string/app_name" >`
+        `<uses-library android:name="android.test.runner" />`
+    `</application>`
+
+`</manifest>`
+
+
+
+android:targetPackage="com.innopath.mobilemd" android:label="Mobie360"/> 
+
+   <~ com.innopath.mobilemd is obtained from md-776_PRD.apk
+   <~ Mobie360 is also obtained from md-776_PRD.apk
+
+
+package="com.testinnopath.mobilemd" 
+
+   <~ com.testinnopath.mobilemd is the name of the Java Package. 
+      The name must be different from targetPackage.
+
+
+I've written a simple PERL script (Retrieve_APK_PackageInfo4Robotium.pl) to extract the these information from the APK file. Put the PERL script in the same directory where the .APK files are located. When executed, the tool will list out all the .APK files found and ask the user which APK file should be processed.
