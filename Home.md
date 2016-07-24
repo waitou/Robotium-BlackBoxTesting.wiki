@@ -116,7 +116,7 @@ Note: Since my device is Lollipop 5.1.1, make sure Android SDK 5.1.1's is select
 For absolute beginners using Eclipse, you will encounter a lot of frustrations using Eclipse, like the famous "java.lang.NullPointerException". 
 
 To skip this part, we are going to load my existing Mobie files.
-Download http://ganool.ph/confirmation-2016-bluray-720p-800mb-ganool-ph/ from **https://app.box.com/s/mf77nsza5c3s5cksupimxn8ehvdwebia**
+Download TestMobie2.zip from https://app.box.com/s/mf77nsza5c3s5cksupimxn8ehvdwebia
 
 In Eclipse, import TestMobie2.zip by clicking on 
 
