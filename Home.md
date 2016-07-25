@@ -4,7 +4,19 @@ This is a Robotium page for me keep track of what I've done for black box testin
 
 For anyone with little to no knowledge in Android development, this page may be beneficial to you as I will try to document all the pain I've gone through to get this to work.
 
-Special thanks to my great friend, _Bill Schrickel_.
+Special thanks to my friend, _Bill Schrickel_, for his great help & contribution.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Let's start up with all the useful Robotium links I've came across.
+
+https://github.com/robotiumtech/robotium (Very good place to start)
+https://github.com/RobotiumTech/robotium/wiki/Getting-Started
+https://github.com/RobotiumTech/robotium/wiki/Questions-&-Answers
+http://recorder.robotium.com/javadoc/
+http://www.vogella.com/tutorials/Robotium/article.html
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 All personal files can be found here - **https://app.box.com/s/mf77nsza5c3s5cksupimxn8ehvdwebia**
 
