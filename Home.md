@@ -1,6 +1,6 @@
 Hi there. 
 
-This is a Robotium page for me keep track of what I've done for black box testing.
+This is a Robotium page for me keep track of what I've done for the Android black box testing on Mobie360.
 
 For anyone with little to no knowledge in Android development, this page may be beneficial to you as I will try to document all the pain I've gone through to get this to work.
 
@@ -18,13 +18,16 @@ http://www.vogella.com/tutorials/Robotium/article.html
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-All personal files can be found here - **https://app.box.com/s/mf77nsza5c3s5cksupimxn8ehvdwebia**
+All personal files for this Mobie360 project can be found here - **https://app.box.com/s/mf77nsza5c3s5cksupimxn8ehvdwebia**
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Below is a list of things you will need:
 
-(1) Windows OS (I am using **Windows 7**)
+(1) Windows 7. 
+
+      A lot of the sites/tutorials out there use Ubuntu/MacOS.
+      This will add value to folks who would like to do their development on Windows platform.
 
 (2) Java JDK (8u102) - http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
@@ -222,14 +225,14 @@ public class TestApk extends ActivityInstrumentationTestCase2 {
 		assertTrue("Cannot Find Thank You Text", solo.searchText("Thank you for your feedback"));
 		solo.sleep(5000);
 		solo.clickOnText("OK");
- 		solo.sleep(5000);
+  		solo.sleep(5000);
 	}
 
  	@Override
 
 	public void tearDown() throws Exception {
 			solo.finishOpenedActivities();
-	}
+ 	}
 }
 
 
@@ -279,3 +282,6 @@ package="com.testinnopath.mobilemd"
 I've written a simple PERL script (Retrieve_APK_PackageInfo4Robotium.pl) to extract these information from the APK file. 
 Put the PERL script in the same directory where the .APK files are located. 
 When executed, the tool will list out all the .APK files found and ask the user which APK file should be processed.
+
+Note: If your Windows machine does not recognize PERL scripts, 
+      you need to install ActivePerl - http://www.activestate.com/activeperl/downloads
