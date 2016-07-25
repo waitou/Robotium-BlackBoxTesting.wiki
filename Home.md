@@ -85,7 +85,7 @@ If debug.keystore does not exist, lets generate one with the following command o
 
 "C:\Program Files\Java\jdk1.8.0_102\binkeytool" -genkey -v -keystore C:\Users\<user>\.android\debug.keystore -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US"
 
-If successful, you should see the following:
+If successful, you should see something similar like the following:
 
 	Generating 1,024 bit DSA key pair and self-signed certificate (SHA1withDSA) with a validity of 90 days
         	for: CN=Android Debug, O=Android, C=US
