@@ -8,7 +8,7 @@ Special thanks to my friend, _Bill Schrickel_, for his great help & contribution
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Let's start up with all the useful Robotium links I've came across.
+Let's start with some of the useful Robotium links I've came across.
 
 https://github.com/robotiumtech/robotium (Very good place to start)
 https://github.com/RobotiumTech/robotium/wiki/Getting-Started
